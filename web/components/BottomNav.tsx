@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, ShoppingCart, Package, Store } from "lucide-react";
@@ -14,24 +14,14 @@ const tabs = [
   { href: "/dashboard", label: "Dashboard", icon: Store },
 ];
 
-export default function BottomNav() {
-  const pathname = usePathname();
-  const [jumlah, setJumlah] = useState(0);
-
-  useEffect(() => {
-    let batal = false;
-    const muat = () =>
-      ambilKeranjang().then((item) => {
-        if (!batal) setJumlah(item.length);
-      });
-    muat();
-    window.addEventListener(EVENT_KERANJANG, muat);
-    return () => {
-      batal = true;
-      window.removeEventListener(EVENT_KERANJANG, muat);
-    };
-  }, []);
-
+// Tampilan nav. pathname = null berarti belum diketahui (dipakai sebagai fallback).
+function NavView({
+  pathname,
+  jumlah,
+}: {
+  pathname: string | null;
+  jumlah: number;
+}) {
   return (
     <nav
       aria-label="Navigasi bawah"
@@ -41,9 +31,10 @@ export default function BottomNav() {
       <div className="flex h-full items-stretch">
         {tabs.map(({ href, label, icon: Icon, badge }) => {
           const isActive =
-            href === "/"
+            pathname !== null &&
+            (href === "/"
               ? pathname === "/"
-              : pathname === href || pathname.startsWith(href + "/");
+              : pathname === href || pathname.startsWith(href + "/"));
 
           return (
             <Link
@@ -86,5 +77,35 @@ export default function BottomNav() {
         })}
       </div>
     </nav>
+  );
+}
+
+// Hanya komponen ini yang membaca URL, jadi hanya dia yang perlu Suspense.
+function NavDenganPath({ jumlah }: { jumlah: number }) {
+  const pathname = usePathname();
+  return <NavView pathname={pathname} jumlah={jumlah} />;
+}
+
+export default function BottomNav() {
+  const [jumlah, setJumlah] = useState(0);
+
+  useEffect(() => {
+    let batal = false;
+    const muat = () =>
+      ambilKeranjang().then((item) => {
+        if (!batal) setJumlah(item.length);
+      });
+    muat();
+    window.addEventListener(EVENT_KERANJANG, muat);
+    return () => {
+      batal = true;
+      window.removeEventListener(EVENT_KERANJANG, muat);
+    };
+  }, []);
+
+  return (
+    <Suspense fallback={<NavView pathname={null} jumlah={jumlah} />}>
+      <NavDenganPath jumlah={jumlah} />
+    </Suspense>
   );
 }
