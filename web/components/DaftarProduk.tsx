@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { X } from "lucide-react";
+import { SearchX, X } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { ambilRating } from "@/lib/rating";
 import { namaKategori } from "@/lib/kategori";
@@ -178,20 +178,34 @@ export default async function DaftarProduk({
 
         <div className="mt-5">
           {produk.length === 0 ? (
-            <div className="py-12 text-center">
-              <p>
+            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-kartu">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+                <SearchX className="h-7 w-7" aria-hidden="true" />
+              </span>
+              <h2 className="font-judul mt-4 text-lg font-bold">
+                Produk tidak ditemukan
+              </h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
                 {kata
-                  ? "Belum ada yang cocok. Coba kata lain atau longgarkan filter."
-                  : "Tidak ada produk yang cocok dengan filter ini."}
+                  ? "Coba periksa ejaan kata kunci, gunakan kata yang lebih umum, atau longgarkan filter."
+                  : "Tidak ada produk yang cocok dengan filter yang dipilih."}
               </p>
-              {chips.length > 0 && (
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                {chips.length > 0 && (
+                  <Link
+                    href={hapusSemua}
+                    className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-navy px-5 text-sm font-semibold text-navy transition-colors hover:bg-slate-50"
+                  >
+                    Hapus semua filter
+                  </Link>
+                )}
                 <Link
-                  href={hapusSemua}
-                  className="mt-4 inline-flex min-h-11 items-center rounded-full border-[1.5px] border-navy px-5 font-semibold text-navy"
+                  href="/#produk"
+                  className="inline-flex min-h-11 items-center rounded-full bg-biru px-5 text-sm font-semibold text-white transition-colors hover:bg-biru-tua"
                 >
-                  Hapus semua filter
+                  Lihat semua produk
                 </Link>
-              )}
+              </div>
             </div>
           ) : (
             <GridProduk sempit>
