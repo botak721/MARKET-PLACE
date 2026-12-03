@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import TombolKeranjang from "@/components/TombolKeranjang";
+import TombolWishlist from "@/components/TombolWishlist";
 import { warnaDari } from "@/lib/warna";
 
 type Props = {
@@ -38,7 +39,7 @@ export default function ProductCard({
   const menipis = stok !== undefined && stok > 0 && stok <= 5;
 
   const foto = (
-    <div className="relative mb-3.5 aspect-square overflow-hidden rounded-xl bg-slate-100">
+    <div className="aspect-square overflow-hidden rounded-xl bg-slate-100">
       {gambar ? (
         <img
           src={gambar}
@@ -57,21 +58,22 @@ export default function ProductCard({
           </span>
         </div>
       )}
-      {habis ? (
-        <span className="absolute top-2.5 left-2.5 rounded-full border border-red-100 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
-          Stok habis
-        </span>
-      ) : menipis ? (
-        <span className="absolute top-2.5 left-2.5 rounded-full bg-navy px-2.5 py-1 text-xs font-bold text-white">
-          Sisa {stok}
-        </span>
-      ) : lencana ? (
-        <span className="absolute top-2.5 left-2.5 rounded-full bg-biru px-2.5 py-1 text-xs font-bold text-white">
-          {lencana}
-        </span>
-      ) : null}
     </div>
   );
+
+  const lencanaFoto = habis ? (
+    <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-red-100 bg-red-50 px-2.5 py-1 text-xs font-bold text-red-600">
+      Stok habis
+    </span>
+  ) : menipis ? (
+    <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-navy px-2.5 py-1 text-xs font-bold text-white">
+      Sisa {stok}
+    </span>
+  ) : lencana ? (
+    <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-biru px-2.5 py-1 text-xs font-bold text-white">
+      {lencana}
+    </span>
+  ) : null;
 
   const isiPil = (
     <>
@@ -89,13 +91,21 @@ export default function ProductCard({
   return (
     <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 shadow-kartu transition-all duration-300 hover:-translate-y-1 hover:shadow-kartu-naik motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4">
       <div>
-        {id !== undefined ? (
-          <Link href={`/produk/${id}`} className="block">
-            {foto}
-          </Link>
-        ) : (
-          foto
-        )}
+        <div className="relative mb-3.5">
+          {id !== undefined ? (
+            <Link href={`/produk/${id}`} className="block">
+              {foto}
+            </Link>
+          ) : (
+            foto
+          )}
+          {lencanaFoto}
+          {id !== undefined && (
+            <div className="absolute top-2.5 right-2.5 z-10">
+              <TombolWishlist productId={id} nama={nama} />
+            </div>
+          )}
+        </div>
         {slug ? (
           <Link href={`/toko/${slug}`} className={pil} style={gayaPil}>
             {isiPil}

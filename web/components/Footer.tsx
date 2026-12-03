@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { KATEGORI } from "@/lib/kategori";
 
 const tautan =
@@ -23,6 +23,11 @@ export default function Footer() {
             <li>
               <Link href="/#produk" className={tautan}>
                 Semua produk
+              </Link>
+            </li>
+            <li>
+              <Link href="/wishlist" className={tautan}>
+                Wishlist
               </Link>
             </li>
             <li>

@@ -31,6 +31,7 @@ model Product {
   createdAt DateTime   @default(now())
   cartItems CartItem[]
   reviews   Review[]
+  wishlists Wishlist[]
 }
 
 model User {
@@ -47,6 +48,7 @@ model User {
   cartItems     CartItem[]
   orders        Order[]
   reviews       Review[]
+  wishlists     Wishlist[]
 
   @@unique([email])
   @@map("user")
@@ -157,4 +159,15 @@ model Payment {
   snapToken String?
   createdAt DateTime @default(now())
   orders    Order[]
+}
+
+model Wishlist {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
 }

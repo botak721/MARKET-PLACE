@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Package, ShoppingCart, Store } from "lucide-react";
+import { Heart, Package, ShoppingCart, Store } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { ambilKeranjang } from "@/app/keranjang/actions";
 import { EVENT_KERANJANG } from "@/lib/keranjang-event";
@@ -76,6 +76,14 @@ export default function AuthNav() {
 
   return (
     <nav aria-label="Akun" className="flex items-center gap-0.5 sm:gap-1">
+      <Link
+        href="/wishlist"
+        aria-label="Wishlist"
+        className={ikon}
+      >
+        <Heart className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden text-sm font-semibold lg:inline">Wishlist</span>
+      </Link>
       <Link
         href="/keranjang"
         aria-label={jumlahTampil > 0 ? `Keranjang, ${jumlahTampil} barang` : "Keranjang"}
