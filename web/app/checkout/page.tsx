@@ -11,6 +11,7 @@ import { warnaDari } from "@/lib/warna";
 import { kabarKeranjang } from "@/lib/keranjang-event";
 import { ambilKeranjang } from "@/app/keranjang/actions";
 import { buatPesanan } from "@/app/pesanan/actions";
+import { ambilAlamatDefault } from "@/app/profil/actions";
 
 type Item = Awaited<ReturnType<typeof ambilKeranjang>>[number];
 
@@ -30,7 +31,11 @@ export default function CheckoutPage() {
 
   const userId = session?.user?.id;
   useEffect(() => {
-    if (userId) ambilKeranjang().then(setItem);
+    if (!userId) return;
+    ambilKeranjang().then(setItem);
+    ambilAlamatDefault().then((def) => {
+      if (def) setAlamat((lama) => (lama ? lama : def));
+    });
   }, [userId]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

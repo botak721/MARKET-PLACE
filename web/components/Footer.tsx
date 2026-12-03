@@ -26,6 +26,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/profil" className={tautan}>
+                Profil saya
+              </Link>
+            </li>
+            <li>
               <Link href="/wishlist" className={tautan}>
                 Wishlist
               </Link>

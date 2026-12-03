@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Heart, Package, ShoppingCart, Store } from "lucide-react";
+import { Heart, Package, ShoppingCart, Store, User } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { ambilKeranjang } from "@/app/keranjang/actions";
 import { EVENT_KERANJANG } from "@/lib/keranjang-event";
@@ -127,6 +127,14 @@ export default function AuthNav() {
       >
         <Store className="h-5 w-5" aria-hidden="true" />
         <span className="hidden text-sm font-semibold md:inline">Dashboard</span>
+      </Link>
+      <Link
+        href="/profil"
+        aria-label="Profil saya"
+        className={ikon}
+      >
+        <User className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden text-sm font-semibold lg:inline">Profil</span>
       </Link>
     </nav>
   );
